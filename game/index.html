@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>STARWRECK SALVAGE — Veyl Reach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="panel-left">
+      <div class="hud-title">KV-9 &ldquo;KESTREL&rdquo;</div>
+      <div class="row"><span class="label">FUEL</span>
+        <div class="bar"><div id="fuel-fill"></div></div>
+        <span id="fuel-num" class="num">100</span>
+      </div>
+      <div class="row"><span class="label">HULL</span>
+        <div class="bar"><div id="hull-fill"></div></div>
+        <span id="hull-num" class="num">3</span>
+      </div>
+      <div class="row"><span class="label">SALVAGE</span><span id="salvage-num" class="num big">0</span></div>
+      <div class="row"><span class="label">FLARE</span><span id="timer-num" class="num big">4:00</span></div>
+      <div class="row"><span class="label">ZONE</span><span id="zone-num" class="zone">NEAR FIELD</span></div>
+      <div class="row upgrades"><span class="label">UPGRADES</span><span id="upgrade-num" class="upg">—</span></div>
+    </div>
+
+    <div id="panel-right">
+      <div class="hud-title">SALVAGE LOG</div>
+      <div id="log"></div>
+    </div>
+
+    <div id="hint">W/&uarr; thrust &nbsp; A/D steer &nbsp; S brake &nbsp; SPACE scan &nbsp; E hold: salvage &nbsp; click: nav mark &nbsp; P pause &nbsp; M sound</div>
+    <div id="banner" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+  </div>
+
+  <div id="touch-ui" class="hidden">
+    <div class="tcluster left">
+      <button id="btn-left" class="tbtn steer" type="button" aria-label="Steer left">&#9664;</button>
+      <button id="btn-right" class="tbtn steer" type="button" aria-label="Steer right">&#9654;</button>
+    </div>
+    <div class="tcluster actions">
+      <button id="btn-thrust" class="tbtn wide" type="button">THRUST</button>
+      <button id="btn-brake" class="tbtn" type="button">BRAKE</button>
+      <button id="btn-scan" class="tbtn" type="button">SCAN</button>
+      <button id="btn-salvage" class="tbtn wide" type="button">SALVAGE</button>
+    </div>
+    <button id="btn-pause" class="tbtn small" type="button" aria-label="Pause">&#10074;&#10074;</button>
+  </div>
+
+  <div id="title" class="overlay">
+    <div class="card">
+      <div class="kicker">VEYL REACH &middot; AFTER THE SILENT WAR</div>
+      <h1>STARWRECK<br>SALVAGE</h1>
+      <p class="tag">Pilot the tug KV-9 &ldquo;Kestrel&rdquo;. A solar flare from the white dwarf
+      Veyl-9 will sweep the wreck field in <b>4 minutes</b>. Salvage what you can,
+      then reach the extraction gate.</p>
+      <ul class="how">
+        <li><b>W / &uarr;</b> thrust &mdash; burns fuel. Slingshot around planets to save it.</li>
+        <li><b>A / D</b> steer, <b>S</b> brake. <b>SPACE</b> scan pulse reveals hidden caches.</li>
+        <li>Hold <b>E</b> beside a derelict to salvage it &mdash; each wreck installs an upgrade.</li>
+        <li>Refuel at depots. Reach the <b>extraction gate</b> before the flare.</li>
+      </ul>
+      <p class="press">PRESS ENTER TO LAUNCH</p>
+      <button id="btn-launch" class="touch-only big-btn" type="button">&#9654;&nbsp; LAUNCH</button>
+      <p class="best">BEST SALVAGE: <span id="best-num">0</span></p>
+    </div>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <div class="card">
+      <div class="kicker" id="end-kicker">MISSION COMPLETE</div>
+      <h1 id="end-title">EXTRACTED</h1>
+      <p class="tag" id="end-sub"></p>
+      <div id="tally"></div>
+      <p class="press">PRESS R TO FLY AGAIN</p>
+      <button id="btn-again" class="touch-only big-btn" type="button">&#8635;&nbsp; FLY AGAIN</button>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="card small"><h1>PAUSED</h1><p class="press">PRESS P TO RESUME</p><button id="btn-resume" class="touch-only big-btn" type="button">&#9654;&nbsp; RESUME</button></div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
